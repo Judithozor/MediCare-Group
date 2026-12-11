@@ -1,15 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MediCare Nigeria</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MediCare Nigeria</title>
+  <meta name="description" content="MediCare Nigeria - quality, affordable healthcare. Open Mondays to Sundays, 8am to 7:30pm." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<!-- Body content was not included in the pasted code -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#home" class="logo">Medi<span>Care</span> Nigeria</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#hours">Open Hours</a>
+        <a href="#contact" class="btn btn-small">Book Appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <p class="status" id="openStatus" aria-live="polite"></p>
+        <h1>Quality healthcare, close to you.</h1>
+        <p class="lead">Trusted doctors, modern care and affordable treatment for you and your family across Nigeria.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Book Appointment</a>
+          <a href="#hours" class="btn btn-outline">View Open Hours</a>
+        </div>
+        <p class="hours-line"><strong>Open hours:</strong> Mondays to Sundays (8am to 7:30pm)</p>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="grid">
+          <article class="card"><h3>General Consultation</h3><p>See a qualified doctor for check-ups and everyday health concerns.</p></article>
+          <article class="card"><h3>Pharmacy</h3><p>Genuine, affordable medication filled on site.</p></article>
+          <article class="card"><h3>Laboratory Tests</h3><p>Fast, accurate diagnostics with clear results.</p></article>
+          <article class="card"><h3>Maternal &amp; Child Care</h3><p>Antenatal, immunisation and paediatric care.</p></article>
+          <article class="card"><h3>Dental Care</h3><p>Cleaning, fillings and routine dental checks.</p></article>
+          <article class="card"><h3>Health Screening</h3><p>Blood pressure, diabetes and wellness packages.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="container narrow">
+        <h2>About Us</h2>
+        <p>MediCare Nigeria is committed to making good healthcare accessible. Our friendly team of doctors, nurses and pharmacists puts your comfort and wellbeing first.</p>
+      </div>
+    </section>
+
+    <section id="hours" class="section">
+      <div class="container narrow">
+        <h2>Open Hours</h2>
+        <p class="big-hours">Mondays to Sundays: <strong>8:00am - 7:30pm</strong></p>
+        <table class="hours-table">
+          <tbody id="hoursBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container narrow">
+        <h2>Book an Appointment</h2>
+        <form id="appointmentForm" novalidate>
+          <label>Full name
+            <input type="text" name="name" required />
+          </label>
+          <label>Phone number
+            <input type="tel" name="phone" required />
+          </label>
+          <label>Preferred date
+            <input type="date" name="date" id="dateInput" required />
+          </label>
+          <label>Preferred time (8:00am - 7:30pm)
+            <input type="time" name="time" id="timeInput" min="08:00" max="19:30" required />
+          </label>
+          <label>Reason for visit
+            <textarea name="reason" rows="3"></textarea>
+          </label>
+          <button type="submit" class="btn">Submit Request</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> MediCare Nigeria. All rights reserved.</p>
+      <p>Open hours: Mondays to Sundays (8:00am to 7:30pm)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
